@@ -3,6 +3,7 @@ name = "sebs_utoipa_axum"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
+license = "MIT OR Apache-2.0"
 description = "Typed JSON requests and success responses for Axum and Utoipa"
 repository = "https://github.com/Shyrogan/sebs_utoipa_axum"
 keywords = ["axum", "utoipa", "openapi", "json"]
