@@ -2,10 +2,16 @@
 name = "sebs_utoipa_axum"
 version = "0.1.0"
 edition = "2024"
-description = "Typed success responses for Axum and Utoipa"
+rust-version = "1.88"
+description = "Typed JSON requests and success responses for Axum and Utoipa"
+repository = "https://github.com/Shyrogan/sebs_utoipa_axum"
+keywords = ["axum", "utoipa", "openapi", "json"]
+categories = ["web-programming", "rust-patterns"]
+exclude = ["/.github"]
 
 [features]
-default = ["auto_into_responses"]
+default = ["auto_into_responses", "axum_extras"]
+axum_extras = ["utoipa/axum_extras"]
 auto_into_responses = ["utoipa/auto_into_responses"]
 
 [dependencies]

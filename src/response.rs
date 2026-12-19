@@ -4,6 +4,7 @@ use std::collections::BTreeMap;
 
 use axum::{
     Json as AxumJson,
+    extract::{FromRequest, Request},
     http::StatusCode,
     response::{IntoResponse, Response},
 };
@@ -22,9 +23,22 @@ pub trait ResponseContent: IntoResponse {
     fn document(response: ResponseBuilder) -> ResponseBuilder;
 }
 
-/// JSON response with a default status of 200. Use axum::Json for request extraction.
+/// JSON request extractor and response with a default status of 200.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Json<T>(pub T);
+
+impl<T, S: Send + Sync> FromRequest<S> for Json<T>
+where
+    AxumJson<T>: FromRequest<S>,
+{
+    type Rejection = <AxumJson<T> as FromRequest<S>>::Rejection;
+
+    async fn from_request(req: Request, state: &S) -> Result<Self, Self::Rejection> {
+        AxumJson::from_request(req, state)
+            .await
+            .map(|AxumJson(value)| Self(value))
+    }
+}
 
 impl<T> IntoResponse for Json<T>
 where
